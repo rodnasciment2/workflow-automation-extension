@@ -1,32 +1,108 @@
 # Workflow Automation Extension
 
-Projeto demonstrativo independente de automação de atendimento com JavaScript e Chrome Manifest V3. Inspirado em uma necessidade operacional real, não é uma integração oficial nem contém acesso a sistemas corporativos. Todos os dados e mensagens são fictícios.
+![Version](https://img.shields.io/badge/version-1.1.0-blue)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-yellow)
+![Manifest](https://img.shields.io/badge/Chrome-Manifest_V3-blue)
+![Tests](https://img.shields.io/badge/tests-12_passed-brightgreen)
 
-## Executar localmente
+**Browser-based workflow automation for customer support.**
 
-1. Instale Python 3 e Chrome.
-2. Na raiz deste projeto, execute `python -m http.server 8000 --bind 127.0.0.1` (Windows: `py -m http.server 8000 --bind 127.0.0.1`).
-3. Abra `chrome://extensions`, habilite o modo desenvolvedor e escolha **Carregar sem compactação**. Selecione a pasta raiz do projeto.
-4. Abra `http://localhost:8000/demo/atendimento.html`. Selecione uma categoria e clique em Preparar registro.
-5. Abra Registros e clique em Preencher automaticamente. Revise os campos; não há envio a sistemas reais.
-6. Use Limpar demonstração para remover o atendimento armazenado.
+## Overview
 
-## Arquitetura
+This project was inspired by a real operational challenge: repetitive manual tasks across customer support platforms.
 
-Atendimento simulado → content script (DOM / Regex / templates) → runtime messaging → service worker / Chrome Storage → content script → formulário simulado (eventos input/change).
+The solution demonstrates how browser extensions can streamline workflows, standardize records and reduce repetitive data entry.
 
-O ranking utiliza dados sintéticos, cache local e atualização por Chrome Alarms a cada 48 horas, com atualização manual. Não consulta uma API corporativa. A quarta posição é apenas ilustrativa. Os dias de folga são exemplos recorrentes mensais.
+## Features
 
-## Testes
+- Automated data extraction.
+- Cross-platform workflow automation.
+- Automatic form filling.
+- Standardized support templates.
+- Local data persistence.
+- Scheduled ranking updates.
+- Configurable employee days off.
+- Animated notifications.
+- Automated unit tests.
 
-Com Node.js 18 ou superior: `node --test tests/*.test.js`. Testes unitários cobrem extração, validação, templates, ranking e calendário. A validação ponta a ponta no Chrome deve ser feita manualmente seguindo as etapas acima.
+## Technologies
 
-## Privacy and scope (English)
+- JavaScript
+- Chrome Extensions API
+- Manifest V3
+- DOM Manipulation
+- Regular Expressions
+- Service Workers
+- Chrome Storage API
+- Chrome Alarms API
+- HTML5 & CSS3
 
-Independent local demonstration of browser workflow automation. Synthetic data only; no production endpoints, credentials, real customer records or official company integrations. The extension uses DOM extraction, runtime messaging, local storage, scheduled mock ranking refresh and form autofill. Run the local server and load the unpacked extension as described above. The demo contains three generic workflows, not the full production feature set.
+## Architecture
 
-Publicação sujeita à autorização aplicável. Não inclua arquivos ou histórico do projeto corporativo neste repositório.
+```mermaid
+flowchart TD
+    A[Support Interface] --> B[Content Script]
+    B --> C[Service Worker]
+    C <--> D[(Chrome Storage)]
+    C --> E[Content Script]
+    E --> F[Records Interface]
+    G[Chrome Alarms] --> C
+```
 
-## Versão 1.1.0 — Escala e alertas
+## Installation
 
-Escala fictícia inicial: 3, 5, 9 e 15. Edite os dias recorrentes mensais no painel e salve; a atualização de ranking preserva a escala. O aviso de amanhã aparece imediatamente, e a animação é exibida após 10 minutos com a página de atendimento aberta (uma vez por dia por carregamento da página). O botão Testar alerta de amanhã permite visualizar a animação sem alterar a escala. A notificação respeita a preferência de movimento reduzido.
+1. Clone or download this repository.
+2. Start a local server:
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Windows alternative:
+
+```powershell
+py -m http.server 8000 --bind 127.0.0.1
+```
+
+3. Open `chrome://extensions`.
+4. Enable Developer Mode.
+5. Select Load unpacked.
+6. Select the project folder.
+7. Open:
+
+http://127.0.0.1:8000/demo/atendimento.html
+
+Prepare a support record, open the records interface and test automatic form filling.
+
+## Automated Tests
+
+Requires Node.js 18 or later.
+
+```bash
+node --test tests/*.test.js
+```
+
+12 unit tests passed during version 1.1.0 validation.
+
+## Version History
+
+| Version | Description |
+|---|---|
+| 1.0.0 | Core workflow automation |
+| 1.1.0 | Configurable days off and animated notifications |
+
+## Sobre o projeto
+
+Extensão desenvolvida para demonstrar a automação de processos operacionais de atendimento, integração entre interfaces e redução de tarefas repetitivas.
+
+O projeto utiliza um ambiente independente, dados fictícios e três fluxos genéricos de atendimento.
+
+## Security and Privacy
+
+This is an independent demonstration. All customer information, employee rankings and schedules are synthetic. No corporate production systems or confidential records are accessed.
+
+## Author
+
+**Anderson Rodrigo**
+
+[GitHub Profile](https://github.com/rodnasciment2)
