@@ -7,3 +7,9 @@ test('builds service order',()=>assert.ok(c.build(c.extract(sample),'Visita téc
 test('rejects unknown category',()=>assert.throws(()=>c.build(c.extract(sample),'bad')));
 test('finds fourth place',()=>assert.equal(c.ranking([{name:'Analista Demo',position:4}],'analista demo').position,4));
 test('next day off crosses month',()=>assert.equal(c.nextDayOff([1],new Date(2026,11,31)).getMonth(),0));
+
+test('normalizes configurable days',()=>assert.deepEqual(c.parseDays('15, 3; 5 9 3'),[3,5,9,15]));
+test('rejects invalid days',()=>assert.throws(()=>c.parseDays('32, x')));
+test('detects tomorrow across month',()=>assert.equal(c.dayOffState([1],new Date(2026,11,31)).tomorrow,true));
+test('detects today',()=>assert.equal(c.dayOffState([3,5],new Date(2026,11,3)).today,true));
+test('empty schedule',()=>assert.equal(c.dayOffState([],new Date(2026,11,2)).next,null));

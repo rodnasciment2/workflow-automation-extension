@@ -26,3 +26,7 @@ Com Node.js 18 ou superior: `node --test tests/*.test.js`. Testes unitários cob
 Independent local demonstration of browser workflow automation. Synthetic data only; no production endpoints, credentials, real customer records or official company integrations. The extension uses DOM extraction, runtime messaging, local storage, scheduled mock ranking refresh and form autofill. Run the local server and load the unpacked extension as described above. The demo contains three generic workflows, not the full production feature set.
 
 Publicação sujeita à autorização aplicável. Não inclua arquivos ou histórico do projeto corporativo neste repositório.
+
+## Versão 1.1.0 — Escala e alertas
+
+Escala fictícia inicial: 3, 5, 9 e 15. Edite os dias recorrentes mensais no painel e salve; a atualização de ranking preserva a escala. O aviso de amanhã aparece imediatamente, e a animação é exibida após 10 minutos com a página de atendimento aberta (uma vez por dia por carregamento da página). O botão Testar alerta de amanhã permite visualizar a animação sem alterar a escala. A notificação respeita a preferência de movimento reduzido.

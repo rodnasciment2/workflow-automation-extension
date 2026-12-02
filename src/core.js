@@ -18,7 +18,16 @@
     for(let i=0;i<=62;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(days.includes(d.getDate()))return d;}
     return null;
   }
+  function parseDays(value){
+    const parts=String(value).trim().split(/[\s,;]+/).filter(Boolean);
+    if(parts.some(p=>!/^\d{1,2}$/.test(p)||Number(p)<1||Number(p)>31)) throw Error('Informe dias de 1 a 31, separados por vírgulas.');
+    return [...new Set(parts.map(Number))].sort((a,b)=>a-b);
+  }
+  function dayOffState(days,now=new Date()){
+    const tomorrow=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+    return {today:days.includes(now.getDate()),tomorrow:days.includes(tomorrow.getDate()),next:nextDayOff(days,now)};
+  }
   function ranking(records,name){return records.find(r=>r.name.trim().toLowerCase()===name.trim().toLowerCase())||null;}
-  const api={templates,extract,build,nextDayOff,ranking};
+  const api={templates,extract,build,nextDayOff,parseDays,dayOffState,ranking};
   if(typeof module!=='undefined')module.exports=api; else root.WorkflowCore=api;
 })(globalThis);
